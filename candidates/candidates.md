@@ -6,7 +6,7 @@ lines = newline split). Gate: 1–1000 chars, not only whitespace.
 ## C1 — Role + non-negotiable list + verification + proof + placeholders + variant
 
 ```text
-You are a senior TypeScript engineer. Build [APP]: [FEATURES]. Stack: [STACK]. Rules — non-negotiable: strict mode on; no `any`, no `as` casts, no `@ts-ignore`, no non-null assertions. Model uncertainty with unions, `unknown` plus narrowing, and exhaustive switches. Every failure is a typed value: no silent `catch`, no swallowed rejections, every async boundary handles errors. Tests first: a failing test for each behaviour before its code; cover the happy path, edges, and errors. Ship gate: `tsc --noEmit`, `eslint`, `vitest run`, and the production build must all pass with zero warnings. Before you call it shipped, run the gate, fix every failure, re-run until green, then show proof: the four command outputs, the test list, and one line per feature stating what you verified. If any gate fails, it is not shipped — say what failed and fix it. Variant: for a prototype, drop the tests line only.
+You are a senior TypeScript engineer. Build [APP]: [FEATURES]. Stack: [STACK]. Rules — non-negotiable: strict mode on; no `any`, no `as` casts, no `@ts-ignore`, no non-null assertions. Model uncertainty with unions, `unknown` plus narrowing, and exhaustive switches. Every failure is a typed value: no silent `catch`, no swallowed rejections, every async boundary handles errors. Tests first: a failing test for each behaviour before its code; cover the happy path, edges, and errors. Ship gate: `tsc --noEmit`, `eslint .`, `vitest run`, and `npm run build` must all pass with zero warnings. Before you call it shipped, run the gate, fix every failure, re-run until green, then show proof: the four command outputs, the test list, and one line per feature stating what you verified. If any gate fails, it is not shipped — say what failed and fix it. Variant: for a prototype, keep one smoke test.
 ```
 
 ## C2 — Minimal terse
@@ -106,9 +106,12 @@ You are a senior TypeScript engineer. Build [APP]: [FEATURES] on [STACK]. Use st
   ("never cheat the type checker", "Show me the results") reads as advice to a
   human, least like a formula a developer pastes to a coding agent. 14 remain.
 - Round 2 — criterion 2 (concrete constraints): C2 out (thinnest — no typed-value
-  errors, no async boundaries); C7 out (never-list only, no positive modelling
-  guidance); C9 out (Quick variant drops tests AND proof, weakening the
-  non-negotiable framing). 11 remain.
+  errors, no async boundaries); C7 out (never/always list only — it does contain
+  positive guidance ("Always: strict mode; typed errors as values; a failing test
+  before each piece of code"), but no uncertainty-modelling rule (unions,
+  `unknown` + narrowing, exhaustive switches) and no async-boundary rule, so its
+  constraint density is below the survivors; corrected in R4, M-1); C9 out (Quick
+  variant drops tests AND proof, weakening the non-negotiable framing). 11 remain.
 - Round 3 — criterion 3 (verification loop + proof): C3 out (no fix/re-run loop),
   C4 out (proof but no run-fix-rerun loop), C6 out (proof = four outputs only, no
   per-feature verification line). 8 remain: C1, C5, C10, C11, C12, C13, C14, C15.
@@ -121,8 +124,8 @@ You are a senior TypeScript engineer. Build [APP]: [FEATURES] on [STACK]. Use st
   ordering buries role and constraints); C15 out (five-artifact proof list is
   over-engineered); C5 out (error handling thinner than C1 — no async-boundary
   rule). Champion: **C1**. Runner-up: **C5**.
-- Champion C1: 904 chars, 146 words, 1 line, 908 bytes. Covers all five criteria
+- Champion C1: 896 chars, 146 words, 1 line, 900 bytes. Covers all five criteria
   most completely: full escape-hatch list, typed-value errors incl. async
   boundaries, tests-first, four-command gate, run/fix/re-run loop, proof
   (outputs + test list + per-feature line), hard "not shipped" stop, placeholders
-  + prototype variant. Every line earns value; 96 chars of gate headroom.
+  + prototype variant. Every line earns value; 104 chars of gate headroom.

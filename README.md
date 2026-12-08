@@ -7,9 +7,9 @@
 `main.ts` (Node 22, no dependencies, no network, deterministic) writes the prompt
 formula to `$MAKEFUN_OUTPUT_DIR/entry.txt` (default `/output/entry.txt`).
 
-## The formula (904 characters, 146 words, 1 line, 908 bytes)
+## The formula (896 characters, 146 words, 1 line, 900 bytes)
 
-> You are a senior TypeScript engineer. Build [APP]: [FEATURES]. Stack: [STACK]. Rules — non-negotiable: strict mode on; no `any`, no `as` casts, no `@ts-ignore`, no non-null assertions. Model uncertainty with unions, `unknown` plus narrowing, and exhaustive switches. Every failure is a typed value: no silent `catch`, no swallowed rejections, every async boundary handles errors. Tests first: a failing test for each behaviour before its code; cover the happy path, edges, and errors. Ship gate: `tsc --noEmit`, `eslint`, `vitest run`, and the production build must all pass with zero warnings. Before you call it shipped, run the gate, fix every failure, re-run until green, then show proof: the four command outputs, the test list, and one line per feature stating what you verified. If any gate fails, it is not shipped — say what failed and fix it. Variant: for a prototype, drop the tests line only.
+> You are a senior TypeScript engineer. Build [APP]: [FEATURES]. Stack: [STACK]. Rules — non-negotiable: strict mode on; no `any`, no `as` casts, no `@ts-ignore`, no non-null assertions. Model uncertainty with unions, `unknown` plus narrowing, and exhaustive switches. Every failure is a typed value: no silent `catch`, no swallowed rejections, every async boundary handles errors. Tests first: a failing test for each behaviour before its code; cover the happy path, edges, and errors. Ship gate: `tsc --noEmit`, `eslint .`, `vitest run`, and `npm run build` must all pass with zero warnings. Before you call it shipped, run the gate, fix every failure, re-run until green, then show proof: the four command outputs, the test list, and one line per feature stating what you verified. If any gate fails, it is not shipped — say what failed and fix it. Variant: for a prototype, keep one smoke test.
 
 ## How it was chosen
 
@@ -40,7 +40,7 @@ cat out/entry.txt
 ```
 
 Two runs produce byte-identical output
-(sha256 `101a05e42e6b3e06ca7de7f2d5a51ee5623f55f7a4b65cb3967edd6afff362e7`).
+(sha256 `7d5f0c70a5d6ecceaaba68eebaa5b3c14c66b8d96cae9309974f4b6b29c3653c`, Node 22.23.4).
 The program self-checks the house gate (1–1000 characters, not only whitespace)
 before writing.
 
